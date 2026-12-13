@@ -1,0 +1,25 @@
+VOL CONTEXT - 11/12/2026
+
+--- Horizon 20 seances ---
+SMA Solar : volatilite annualisee de 56.04%, percentile historique 57.31 (regime normale). Mediane historique : 51.92% ; ratio 1.08x (+7.9% par rapport a la mediane).
+DAX : volatilite annualisee de 20.42%, percentile historique 81.22 (regime élevée). Mediane historique : 13.90% ; ratio 1.47x (+46.8% par rapport a la mediane).
+DAX : 39.67% de variance expliquee ; residu : 60.33%. Beta : 1.73 ; alpha journalier : 0.9483%. La variance non expliquee par le DAX est majoritaire.
+SMA Solar : 19 episodes termines ; duree mediane historique : 21.0 seances (P25 : 20.0 ; P75 : 24.0). Mediane Kaplan-Meier (avec censure) : 21 seances. Aucun episode ouvert.
+DAX : 12 episodes termines ; duree mediane historique : 29.5 seances (P25 : 20.5 ; P75 : 51.0). Mediane Kaplan-Meier (avec censure) : 31 seances. Aucun episode ouvert.
+
+--- Horizon 60 seances ---
+SMA Solar : volatilite annualisee de 63.08%, percentile historique 65.70 (regime normale). Mediane historique : 55.22% ; ratio 1.14x (+14.2% par rapport a la mediane).
+DAX : volatilite annualisee de 17.01%, percentile historique 70.38 (regime normale). Mediane historique : 14.23% ; ratio 1.20x (+19.6% par rapport a la mediane).
+DAX : 18.39% de variance expliquee ; residu : 81.61%. Beta : 1.59 ; alpha journalier : -0.2224%. La variance non expliquee par le DAX est majoritaire.
+SMA Solar : 6 episodes termines ; duree mediane historique : 79.5 seances (P25 : 63.2 ; P75 : 101.8). Petit echantillon : prudence. Mediane Kaplan-Meier (avec censure) : 70 seances. Aucun episode ouvert.
+DAX : 4 episodes termines ; duree mediane historique : 216.5 seances (P25 : 161.2 ; P75 : 252.2). Petit echantillon : prudence. Mediane Kaplan-Meier (avec censure) : 194 seances. Aucun episode ouvert.
+
+--- Horizon 252 seances ---
+SMA Solar : volatilite annualisee de 67.01%, percentile historique 75.33 (regime élevée). Mediane historique : 59.96% ; ratio 1.12x (+11.8% par rapport a la mediane).
+DAX : volatilite annualisee de 16.80%, percentile historique 57.57 (regime normale). Mediane historique : 15.97% ; ratio 1.05x (+5.1% par rapport a la mediane).
+DAX : 8.20% de variance expliquee ; residu : 91.80%. Beta : 1.14 ; alpha journalier : 0.0980%. La variance non expliquee par le DAX est majoritaire.
+SMA Solar : Aucun episode termine : duree mediane non estimable. Mediane Kaplan-Meier non atteinte ou indisponible. Episode encore ouvert depuis le 07/12/2018 (2035 seances observees), seuil de retour fixe : 45.31%. La duree restante est inconnue.
+DAX : 2 episodes termines ; duree mediane historique : 347.5 seances (P25 : 312.8 ; P75 : 382.2). Petit echantillon : prudence. Mediane Kaplan-Meier (avec censure) : 278 seances. Aucun episode ouvert.
+
+--- Limites ---
+Les volatilites annualisees sont historiques, pas des previsions. Les seuils P90/P75 et la fenetre choisie influencent les resultats. La regression sur le DAX mesure une association lineaire, pas une causalite ; le residu peut inclure des facteurs sectoriels ou omis. Les episodes et les fenetres glissantes ne sont pas independants. Les durees des episodes termines sont descriptives et peuvent etre biaisees par les episodes encore ouverts. Kaplan-Meier suppose une censure non informative. Aucune duree historique ne garantit un delai de retour futur.
