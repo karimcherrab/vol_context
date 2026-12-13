@@ -1,4 +1,3 @@
-
 import numpy as np
 import pandas as pd
 import plotly.graph_objects as go
@@ -8,7 +7,6 @@ from src.config import PROCESSED_DIR, WINDOWS
 from src.volatility import calculate_volatility_cone
 from src.events import build_events
 from src.recovery import calculate_recovery
-from src.narrative import generate_narrative, LIMITS
 from src.ai_luna import show_ai_note
 from src.charts import (
     price_chart,
@@ -66,8 +64,7 @@ def snapshot(context, model, date):
     cone = calculate_volatility_cone(history, as_of=date)
     events = build_events(history)
     summary, distribution, opened, survival = calculate_recovery(events, date)
-    narrative = generate_narrative(history, risk, summary, opened)
-    return history, risk, cone, events, summary, distribution, opened, survival, narrative
+    return history, risk, cone, events, summary, distribution, opened, survival
 
 
 def display_slice(history, period):
@@ -151,7 +148,7 @@ def main():
     # Cache Streamlit : les DataFrames et la date font partie de la clé.
     get_snapshot = st.cache_data(show_spinner=False)(snapshot)
     try:
-        history, risk, cone, events, summary, distribution, opened, survival, narratives = get_snapshot(context, model, date)
+        history, risk, cone, events, summary, distribution, opened, survival = get_snapshot(context, model, date)
     except Exception as exc:
         st.error(f'Calcul impossible : {exc}')
         st.stop()
@@ -165,7 +162,6 @@ def main():
     closed = select_group(distribution, asset, window)
     km = select_group(survival, asset, window)
     current_event = select_group(opened, asset, window)
-    narrative = narratives.loc[narratives.window == window].iloc[0]
     st.subheader(f'{asset_label} · {date:%d/%m/%Y} · {window} séances')
     k = st.columns(4)
     k[0].metric('Volatilité annualisée', format_value(row.get(col),'.2%'))
@@ -195,14 +191,14 @@ def main():
     with b:
         st.plotly_chart(cone_chart(cone, asset), use_container_width=True, key='cone')
     st.caption('Cône historique calculé avec les observations antérieures à la date sélectionnée ; ce n’est pas un intervalle de prévision.')
-    st.markdown('### 03 · Décomposition du risque de SMA Solar')
+    st.markdown('### 02 · Décomposition du risque de SMA Solar')
     st.plotly_chart(risk_chart(risk), use_container_width=True, key='risk')
     a,b,c = st.columns(3)
     a.metric('Alpha journalier', format_value(r.get(f'alpha_{window}'),'.4%'))
     b.metric('Part expliquée par le DAX', format_value(r.get(f'market_share_{window}'),'.2%'))
     c.metric('Part non expliquée', format_value(r.get(f'residual_share_{window}'),'.2%'))
     st.caption('Les proportions portent sur la variance, non sur la volatilité. Le résidu peut inclure des facteurs sectoriels ou omis.')
-    st.markdown('### 04 · Épisodes et récupération')
+    st.markdown('### 03 · Épisodes et récupération')
     a,b,c,d = st.columns(4)
     a.metric('Épisodes terminés', int(stats.n_closed))
     b.metric('Épisodes ouverts', int(stats.n_open))
@@ -227,7 +223,13 @@ def main():
         st.dataframe(episode_table(table), hide_index=True, use_container_width=True)
         st.download_button('Exporter les épisodes (CSV)', table.to_csv(index=False).encode('utf-8-sig'), file_name=f'episodes_{asset}_{window}_{date:%Y%m%d}.csv', mime='text/csv')
     with st.expander('Méthodologie et limites'):
-        st.write(LIMITS)
+        st.write(
+            "Les volatilités annualisées sont historiques, pas des prévisions. "
+            "La régression sur le DAX mesure une association linéaire, pas une causalité. "
+            "Les durées des épisodes terminés peuvent être biaisées par les épisodes encore ouverts. "
+            "Kaplan–Meier suppose une censure non informative. "
+            "Aucune durée historique ne garantit un délai de retour futur."
+        )
         st.write('P90 à l’entrée, retour strictement sous le P75 mémorisé à l’ouverture. Minimum de 252 observations passées pour le contexte. Les prix ajustés fournis peuvent avoir été révisés rétroactivement par le fournisseur ; l’absence de données futures dans les calculs ne garantit pas des données source point-in-time.')
         st.write('La durée inclut la séance de début et la séance de fin. Les fenêtres glissantes sont dépendantes. Le dashboard est descriptif et ne constitue pas un signal de trading.')
     st.caption('Vol Context · Analyse reproductible · Sources : fichiers Parquet locaux issus de Yahoo Finance.')

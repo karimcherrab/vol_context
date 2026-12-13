@@ -1,8 +1,3 @@
-"""Note d'analyse de Vol Context, affichée dans la page Streamlit.
-
-Appel existant dans app.py : show_ai_note(history, risk, stats, events, cone).
-Le serveur n'envoie que le JSON visible et les consignes, sur clic explicite.
-"""
 
 import json
 import os
@@ -365,7 +360,6 @@ def _previous_note(payload):
 
 # ---------------- 3. Affichage dans Streamlit ----------------
 
-# Styles limités à la note. Les colonnes s'empilent sur un petit écran.
 STYLES = """
 <style>
 .vc-note {

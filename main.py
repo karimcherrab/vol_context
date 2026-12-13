@@ -8,7 +8,6 @@ from src import (
     market_model,
     events,
     recovery,
-    narrative,
     charts
 )
 
@@ -63,10 +62,6 @@ def run_pipeline(refresh=False):
     # Analyse des durées
 
     recovery.main()
-
-    # Génération du diagnostic
-
-    narrative.main()
 
     # Génération des graphiques
 
