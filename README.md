@@ -1,5 +1,12 @@
 # Vol Context
 
+## Démonstration en ligne
+
+L'application est disponible en ligne et peut être testée
+directement sans installation locale.
+
+**[Accéder à Vol Context](https://volcontext.streamlit.app/)**
+
 **Dashboard interactif d’analyse historique de la volatilité financière.**
 
 Vol Context est un outil d'aide à l'analyse du risque conçu pour replacer la volatilité d'un actif dans son contexte historique et celui de son marché de référence. Le projet étudie l'action SMA Solar Technology (S92.DE) et la compare à l'indice allemand DAX (^GDAXI).
@@ -159,7 +166,6 @@ Vol_Context/
 │   ├── market_model.py     # Régression et décomposition du risque
 │   ├── events.py           # Détection des épisodes
 │   ├── recovery.py         # Analyse de la récupération
-│   ├── narrative.py        # Diagnostic statistique par règles
 │   ├── charts.py           # Visualisations Plotly
 │   └── ai_luna.py          # Note d'analyse assistée par IA
 ├── data/                   # Généré lors de l'exécution
@@ -178,9 +184,8 @@ flowchart TD
     C --> D[Modèle de marché]
     D --> E[Détection des épisodes]
     E --> F[Analyse de récupération]
-    F --> G[Diagnostic automatique]
-    G --> H[Graphiques et dashboard]
-    H --> I[Note IA facultative]
+    F --> G[Graphiques et dashboard]
+    G --> H[Note IA facultative]
 ```
 
 ## Technologies
@@ -193,12 +198,14 @@ flowchart TD
 - **OpenAI API, python-dotenv** — génération facultative de la note d'analyse.
 
 ## Limites
+Pour cette première version, j’ai utilisé l’API OpenAI afin de bénéficier de l’avis d’un modèle comme ChatGPT sur les indicateurs calculés et de mieux apprécier le niveau de risque. ChatGPT reste cependant un modèle généraliste et ses analyses peuvent manquer de précision dans le domaine financier.
+J’aimerais, par la suite, développer un outil d’IA avec un modèle spécialisé dans l’analyse de la volatilité et du risque financier. L’idée serait d’adapter ce modèle aux besoins du gérant et de vérifier la qualité de ses analyses à partir de données historiques.
+## Utilisation de l’intelligence artificielle
+J’ai utilisé des outils d’intelligence artificielle à différentes étapes du projet, notamment pour faciliter le développement, résoudre certaines difficultés techniques et améliorer la présentation des résultats. L’IA m’a également permis d’explorer plusieurs pistes avant de retenir celles qui correspondaient le mieux au besoin du projet.
 
-- Les volatilités historiques ne constituent pas des prévisions.
-- Le DAX est l'unique facteur de marché pris en compte ; le résidu peut inclure des facteurs sectoriels ou omis.
-- Les seuils P90/P75 et les horizons retenus influencent les résultats.
-- Les prix ajustés du fournisseur peuvent avoir été révisés rétroactivement.
-- Les durées historiques ne garantissent pas un délai futur de récupération.
-- La note générée par IA doit être vérifiée avant diffusion.
+## Démonstration en ligne
 
-Vol Context est un outil d'analyse descriptive du risque, et non un système de trading ou de recommandation d'investissement.
+L'application est disponible en ligne et peut être testée
+directement sans installation locale.
+
+**[Accéder à Vol Context](https://volcontext.streamlit.app/)**
